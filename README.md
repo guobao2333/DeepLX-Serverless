@@ -4,10 +4,12 @@
 <a href="https://github.com/guobao2333/DeepLX-Serverless"><img alt="Repository" src="https://img.shields.io/badge/Github-%230A0A0A.svg?&style=flat-square&logo=Github&logoColor=white"/></a>
 </p>
 
-DeepLX Serverless是一个基于DeepL网页版且无需(账号)令牌的轻量化NodeJS项目，完全使用JavaScript编写代码，这意味着您无需重新编译或打包，只需要安装依赖包即可开始运行！
+***本项目并非DeepL官方产品，亦与其无任何从属关系***。
+
+DeepLX Serverless是一个基于DeepL网页版且无需账号及令牌的轻量化翻译端口，完全使用JavaScript编写代码，这意味着您无需重新编译或打包，只需要安装依赖包即可开始运行！
 
 **本项目正在尝试支持大多数平台及运行时，目前已通过重构迁移到Hono框架实现这一点，这让我们省了很多事。**  
-过去的代码过于依赖 Node 运行时，这样的代码想要在譬如 Cloudflare Workers 中运行是很困难的，同时由于为了追求轻量化，近期的版本正在逐步移除依赖项改用原生的 Web 标准 API，Hono框架更是助力了这一想法。
+过去的代码过于依赖 Node 运行时，这样的代码想要在譬如 Cloudflare Workers 中运行是很困难的，同时由于为了追求轻量化，近期的版本正在逐步移除依赖改用原生的 Web 标准 API，Hono框架更是助力了这一想法。
 
 ## Prerequisites | 前置条件
 借助Hono这个强大的框架，我们的代码得以运行在全平台，因此您无需局限于单一运行时。  
@@ -78,7 +80,7 @@ curl -X POST 'http://localhost:6119/translate' -H 'Content-Type: application/jso
 
 运行`npm test`来测试翻译接口。还可以集成到你的项目中来使用DeepL翻译服务。
 
-`translate.js`是独立模块，其不依赖`server.js`工作。
+`translate.js`是独立模块，不依赖`server.js`工作。
 
 简单的示例：
 ```javascript
@@ -114,7 +116,14 @@ translate('how are you?', 'en', 'zh', false)
 2. [LegendLeo/deeplx-serverless](https://github.com/LegendLeo/deeplx-serverless)
 3. [bropines/Deeplx-vercel](https://github.com/bropines/Deeplx-vercel)
 
-## Disclaimer | 免责声明
-**本项目并非DeepL官方产品，亦与其无任何从属关系**。
+## License | 开源协议
+[MIT License](./LICENSE)
 
-请勿依赖本项目，由于基于DeepL网页版开发，因接口及协议变动可能导致随时罢工。如果您有大量内容需要翻译，请使用DeepL官方翻译API，DeepLXS始终受到DeepL网页版政策限制。
+## Disclaimer | 免责声明
+**本项目并非DeepL官方产品，也不会获得其认可**。
+
+*DeepL* 一词仅用于告知使用者本项目使用且依赖的上游服务商。
+
+请勿滥用或依赖本项目，由使用者不当使用造成的任何问题请自行承担，如您拒绝则应立即停止使用本项目，维护者不会为可用性做任何担保，且有权拒绝任何不合理要求。
+
+本项目基于DeepL网页端开发，接口协议的任何变动都可能会导致罢工。如果您有大量内容需要翻译或需要高质量翻译，请使用[DeepL官方API服务](https://developers.deepl.com/docs/getting-started/quickstart)，DeepLXS始终受到DeepL网页端政策限制。
